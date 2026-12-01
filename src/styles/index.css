@@ -1,0 +1,28 @@
+@import 'tailwindcss';
+
+/* Design tokens taken from the OJAH logo and the approved screen designs. */
+@theme {
+  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --color-brand-900: #004820;
+  --color-brand-100: #e4f2e6;
+  --color-accent: #f87000;
+  --color-accent-100: #fff1e3;
+  --color-ground: #faf8f3;
+  --color-line: #e0d9c9;
+  --color-ink: #14231d;
+  --color-muted: #4f5f57;
+  --color-danger: #b42318;
+}
+
+@layer base {
+  body {
+    @apply bg-ground font-sans text-ink antialiased;
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand-900);
+    outline-offset: 2px;
+  }
+}

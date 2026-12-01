@@ -1,0 +1,2 @@
+Follow `CLAUDE.md` in the repository root and the documents in `docs/`.
+Key points: mobile-first React + TypeScript + Tailwind v4; use design tokens from `src/styles/index.css`; forms use react-hook-form + zod; all server calls go through `src/features/errands/api.ts`; the server is the authority for roles, zones and payments; runners never see customer phone numbers; never invent prices or policies, use placeholders.
