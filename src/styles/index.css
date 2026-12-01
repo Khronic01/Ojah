@@ -26,3 +26,62 @@
     outline-offset: 2px;
   }
 }
+
+@keyframes home-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes home-pin-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-enter,
+  .home-quick-card {
+    animation: home-rise-in 480ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  }
+
+  .home-enter-delay-1 {
+    animation-delay: 60ms;
+  }
+
+  .home-enter-delay-2 {
+    animation-delay: 120ms;
+  }
+
+  .home-enter-delay-3 {
+    animation-delay: 180ms;
+  }
+
+  .home-enter-delay-4 {
+    animation-delay: 240ms;
+  }
+
+  .home-pin {
+    animation: home-pin-float 5s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-motion,
+  .home-motion * {
+    transition: none !important;
+  }
+
+  .home-motion:hover,
+  .home-motion:active {
+    transform: none !important;
+  }
+}

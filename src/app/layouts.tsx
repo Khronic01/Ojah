@@ -1,16 +1,22 @@
 import { Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { BottomNav } from '../components/BottomNav'
 import { Icon } from '../components/Icon'
+import { BusinessShopProvider } from '../features/marketplace/BusinessShopProvider'
 import { DraftProvider } from '../features/errands/draft'
+import { AuthProvider } from '../features/auth/AuthProvider'
 
 /** Mobile-first column. On wide screens the app stays a centred phone-width column. */
 const column = 'mx-auto flex min-h-dvh w-full max-w-[480px] flex-col bg-ground'
 
 export function RootLayout() {
   return (
-    <DraftProvider>
-      <Outlet />
-    </DraftProvider>
+    <AuthProvider>
+      <BusinessShopProvider>
+        <DraftProvider>
+          <Outlet />
+        </DraftProvider>
+      </BusinessShopProvider>
+    </AuthProvider>
   )
 }
 

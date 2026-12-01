@@ -11,6 +11,7 @@ export interface ErrandDraft {
   address: string
   landmark: string
   when: When
+  scheduledFor: string
   whatsapp: string
 }
 
@@ -23,6 +24,7 @@ export const emptyDraft: ErrandDraft = {
   address: '',
   landmark: '',
   when: 'asap',
+  scheduledFor: '',
   whatsapp: '',
 }
 

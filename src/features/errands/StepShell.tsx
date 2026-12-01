@@ -15,7 +15,7 @@ export function StepShell({ title, subtitle, cta, busy, onSubmit, children }: Pr
   return (
     <form onSubmit={onSubmit} noValidate className="flex flex-1 flex-col gap-5 pt-5">
       <p className="rounded-xl bg-accent-100 px-3 py-2.5 text-xs font-semibold leading-snug text-[#5a2b00]">
-        Preview only: requests are not sent to OJAH yet.
+        Test project: requests are saved to Supabase. OJAH operations are not connected yet.
       </p>
       <div>
         <h1 className="text-[26px] font-extrabold tracking-tight">{title}</h1>

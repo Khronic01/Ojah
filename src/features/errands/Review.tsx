@@ -21,7 +21,7 @@ function Row({ label, value }: { label: string; value: string }) {
 export function Review() {
   const { draft, clear } = useDraft()
   const navigate = useNavigate()
-  const [failed, setFailed] = useState(false)
+  const [failure, setFailure] = useState('')
   const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<ReviewValues>({
     resolver: zodResolver(reviewSchema),
     defaultValues: { acceptedTerms: false },
@@ -33,14 +33,14 @@ export function Review() {
       subtitle="Make sure everything is right."
       cta="Submit request"
       busy={isSubmitting}
-      onSubmit={handleSubmit(async () => {
-        setFailed(false)
+      onSubmit={handleSubmit(async ({ acceptedTerms }) => {
+        setFailure('')
         try {
-          const { reference } = await submitErrand(draft)
+          const { reference } = await submitErrand(draft, acceptedTerms)
           clear()
           navigate('../sent', { state: { reference }, replace: true })
-        } catch {
-          setFailed(true)
+        } catch (cause) {
+          setFailure(cause instanceof Error ? cause.message : 'We could not save your request. Check your connection and try again.')
         }
       })}
     >
@@ -55,7 +55,18 @@ export function Review() {
           <Row label="Budget" value={draft.budget ? `₦${Number(draft.budget).toLocaleString('en-NG')}` : ''} />
           <Row label="If unavailable" value={substitutionLabels[draft.substitution]} />
           <Row label="Deliver to" value={`${draft.address}, near ${draft.landmark}`} />
-          <Row label="When" value={draft.when === 'asap' ? 'As soon as possible' : 'At a time you choose'} />
+          <Row
+            label="When"
+            value={draft.when === 'asap'
+              ? 'As soon as possible'
+              : draft.scheduledFor
+                ? new Date(`${draft.scheduledFor}:00+01:00`).toLocaleString('en-NG', {
+                    timeZone: 'Africa/Lagos',
+                    dateStyle: 'medium',
+                    timeStyle: 'short',
+                  })
+                : 'Scheduled time not set'}
+          />
         </dl>
       </section>
       <p className="rounded-2xl bg-accent-100 p-3.5 text-[13px] leading-snug text-[#5a2b00]">
@@ -68,7 +79,7 @@ export function Review() {
         </label>
         {errors.acceptedTerms && <p role="alert" className="mt-1.5 text-[12.5px] font-semibold text-danger">{errors.acceptedTerms.message}</p>}
       </div>
-      {failed && <p role="alert" className="text-sm font-semibold text-danger">We could not send your request. Check your connection and try again.</p>}
+      {failure && <p role="alert" className="text-sm font-semibold text-danger">{failure}</p>}
     </StepShell>
   )
 }

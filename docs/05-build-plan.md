@@ -1,14 +1,14 @@
 # 05. Build plan, state machine, data and open questions
 
 ## Build order (recommended)
-1. **Done:** scaffold, tokens, shared UI, home, request flow with mocked API.
-2. Auth (sign-up, sign-in, verification, reset) and protected routes. Decide auth provider first.
+1. **Done:** scaffold, tokens, shared UI, home, request flow; errand submission now uses Supabase.
+2. **In progress:** Supabase Auth email/password sign-up, sign-in, email-confirmation redirect, and session. Add password reset, resend-confirmation, and protected routes.
 3. Quote and payment screens, customer tracking, completion and report-a-problem.
-4. Backend foundation: database, storage, roles and permissions, audit log. Replace the mock API.
+4. **In progress:** Supabase request intake table, RLS, and server-validated submission RPC are applied. Next: operations queue and authorized zone-review workflow.
 5. Admin console: queue, quote builder, push panel, relay queue.
 6. Runner app: offers, tasks, Ask OJAH, proof upload, OTP handover.
 7. Payments integration, webhooks, reconciliation. Email notifications.
-8. Marketplace and vendor dashboard. Directory.
+8. **Preview built:** marketplace browse/search, sample catalog, multiple demo shops, product uploads, and one-vendor request preview. Connect vendor authentication, approved vendor data, durable product/image storage, real order processing, and vendor operations.
 9. QA on mobile sizes, security checks, pilot readiness (see launch gates in the brief).
 
 ## Errand status machine (proposed, confirm before building)
@@ -40,10 +40,10 @@ User, Role/Permission, CustomerAddress, RunnerProfile, VendorProfile, BusinessLi
 Financial records preserve price snapshots. Changing a product price later must never change a confirmed order.
 
 ## API seam (to implement behind `src/features/*/api.ts`)
-Current mocks: `checkServiceZone(address)`, `submitErrand(draft)`. Needed next: auth session, list and read my errands, approve or decline quote, create payment and verify it, runner offers and accept (atomic first-to-accept), update task status with valid transitions, upload proof, create relay request, support cases, notifications. Payments are marked paid only from a verified webhook or server-to-server check, with idempotency keys.
+Implemented: Supabase Auth and `submitErrand(draft)` through a database RPC. Requests are stored as `Submitted` with `zone_review_status = pending`; the database blocks runner-dispatch statuses until a server process approves the zone. The migration is applied to the connected project. Needed next: operations queue and zone-review workflow, list/read my errands UI, approve or decline quote, create payment and verify it, runner offers and accept (atomic first-to-accept), update task status with valid transitions, upload proof, create relay request, support cases, notifications. Payments are marked paid only from a verified webhook or server-to-server check, with idempotency keys.
 
 ## Technical choices to confirm with the technical partner
-Backend and database (Supabase is considered in the PRD), auth provider and method (email and password per PRD; phone or WhatsApp sign-in is a possible change), file storage (private identity documents, public product images), payment provider, maps and geocoding provider (must handle Lagos addresses), email provider, hosting, error tracking and monitoring, PWA scope. Vite plus React was chosen for the logged-in apps. If public marketplace pages need strong SEO, consider server rendering for those pages only.
+Supabase is selected for authentication and errand intake. The project URL and publishable key are configured locally, and the request migration is applied to the connected project. Service zones are still undefined, so requests await manual review and runner-dispatch statuses require server-side zone approval. Phone or WhatsApp sign-in is an open alternative to email/password. File storage (private identity documents, public product images), payment provider, maps and geocoding provider (must handle Lagos addresses), email provider, hosting, error tracking and monitoring, PWA scope remain open. Vite plus React was chosen for the logged-in apps. If public marketplace pages need strong SEO, consider server rendering for those pages only.
 
 ## Known gaps in the current code
-Category-specific request fields; "Pick a time" scheduler; real service-zone logic; draft only persists in sessionStorage; no auth guard; activity data on Home is static; one lint warning about fast refresh in `draft.tsx` (split the hook into its own file if it bothers you).
+Category-specific request fields; automated service-zone eligibility and manual-review operations workflow; request history UI; abuse protection for public guest submissions; errand draft only persists in sessionStorage; no protected routes; password reset and resend-confirmation; activity data on Home is static; one lint warning about fast refresh in `draft.tsx` (split the hook into its own file if it bothers you).

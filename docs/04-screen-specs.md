@@ -6,28 +6,37 @@ Canvas: https://claude.ai/artifact/J4KZu2zheuqXrWmKxYDwFG
 ## Customer
 
 ### Home (`/`), Built
-Header: logo left, account avatar right. Hero card (green): open-now line with hours `[DAYS AND HOURS]`, greeting `Hi, [NAME]`, headline "What can we run for you today?", free-text box "Tell us what you need done...", two suggestions ("Suggested this afternoon"), helper line "We turn it into a request you can check and edit before sending.", orange "Request an errand" button. Quick start: Shopping, Pickup and drop-off, Personal errand, Business (horizontal scroll, each sets the category). Active errand card: reference, plain-language status, Track button, 4-segment progress. Marketplace row. Bottom nav.
-Behaviour: submitting the box or tapping a suggestion or category stores it in the draft and opens `/request/details`. Suggestions are static for now; later based on the customer's history and time of day. Not featured vendors until location data is reliable.
+Header: logo left, account avatar right, and an honest test-project/manual-review notice. Green hero with headline "What can we run for you today?", free-text box, common errand suggestions, helper line, and orange "Request an errand" button. Quick start: Shopping, Pickup and drop-off, Personal errands, Business, and Other (horizontal scroll, each sets the category). How-it-works steps and a marketplace row. Subtle entrance and illustration motion; animations respect reduced-motion preferences. Bottom nav.
+Behaviour: submitting the box or tapping a suggestion or category stores it in the draft and opens `/request/details`. Common suggestions also set the matching category. Suggestions remain static; they are not based on customer history or time of day. No featured vendors until location data is reliable.
 
 ### Request step 1, details (`/request/details`), Built
 Category chips (Shopping, Pickup and drop-off, Personal, Business, Other). Fields: What should we get? (required, min 3 chars, prefilled from home), Where from (optional), Budget in naira (digits only, optional), If an item is unavailable: Ask me first (default), Pick similar, Skip it.
 TODO: category-specific fields. Pickup and drop-off needs pickup address, drop-off address, item description, recipient details (OTP on handover). Personal, business and other need a task title and detailed description, optional attachment (type and size limits), urgency.
 
 ### Request step 2, where and when (`/request/location`), Built
-Delivery address (required), nearest landmark (required), service-area check on blur and on submit (inside: green confirmation; outside: orange notice, cannot continue), When: As soon as possible or Pick a time (picker not built yet), WhatsApp number (Nigerian mobile, +234 or 0 format) with consent hint.
-Real zone check must be server-side. Map pin selection is optional and depends on the maps provider.
+Delivery address (required), nearest landmark (required), When: As soon as possible or Pick a time (requires a future date and time), WhatsApp number (Nigerian mobile, +234 or 0 format) with consent hint. OJAH operations manually review service-zone eligibility after submission. A request remains undispatched until the zone is approved.
+Real zone boundaries are not configured. Map pin selection is optional and depends on the maps provider.
 
 ### Request step 3, review (`/request/review`), Built
-Summary card with Edit link, itemised rows, notice "Nothing is charged yet" explaining quote then approval, terms checkbox (required), Submit request. Failure shows a retry message. On success the draft is cleared.
+Summary card with Edit link, itemised rows, notice "Nothing is charged yet" explaining quote then approval, terms checkbox (required), Submit request. The server validates and stores the request as Submitted with pending zone review. Failure shows the backend error and keeps the draft; on success the draft is cleared.
 
 ### Request sent (`/request/sent`), Built
-Confirmation, reference number, "What happens next" (we check, you get a quote, you pay then a runner is assigned), email and in-app notice when the quote is ready, View my request, Back to home.
+Confirmation and database reference number. Clearly state that zone review is pending and that the operations queue, customer updates, quotes, and runner dispatch are not connected yet. Back to home.
+
+### Account (`/account`)
+The screen uses a branded welcome panel, a Supabase connection status, and a compact sign-in/account-creation switch. When signed in, it shows the customer’s email and sign-out action instead of auth tabs or guest access. Email/password sign-in, account creation, and sign-out use Supabase Auth. Sign-in and account creation show a popup result for success or failure; accounts requiring email confirmation prompt customers to check their email. Sign-up validates full name, email, and an 8-character minimum password; confirmation emails redirect to `/account` when the app callback URL is allowlisted in Supabase. Password reset and resend-confirmation flows are not built. Authenticated customers can read their own stored requests through RLS; request history UI is not built.
+
+### Marketplace (`/market`), UI preview
+Search and filter fictional sample businesses by category (Groceries, Food & drinks, Fashion & clothing, Beauty & personal care, Electronics, Home & living, Health & pharmacy, Books & stationery, Services, Other), open a vendor's sample products, expand product images to a full-screen viewer, adjust quantities, and review a request limited to one vendor. Sample listings and prices are clearly labeled; no order is submitted. Live vendor data, approved business profiles, and order processing still need backend integration.
+
+### Business shop (`/business/shop`), UI preview
+Create multiple separate demo business shops with their own names, categories, and descriptions; add or remove products with names, descriptions, units, prices, and up to six JPG, PNG, or WebP images per product (5 MB each). Customers can open each shop in the marketplace and browse its products. Image previews are visible when managing a shop and in marketplace product listings. Shops appear while the app remains open; reloading clears all demo shops and products. There is no authentication or server storage, so this is not a real vendor publishing workflow; orders are not sent.
 
 ### Quote and progress, Wireframe
 Reference and category; progress list (Received done, Quoted now, Paid, On its way, Completed); price breakdown card: service fee `[FEE]`, delivery fee `[FEE]`, goods budget `[BUDGET]`, note "Goods are paid at actual receipt cost. Unspent budget is refunded. We ask before going over.", total `[TOTAL]`; cancellation policy note `[CANCELLATION POLICY]`; Approve and pay, Ask OJAH a question. Needs restyling and states: quote expired, quote declined, payment failed, payment pending.
 
 ### Not designed yet
-Sign-up, sign-in, email verification, password reset; saved addresses and profile; tracking after payment (runner first name and status); completion, confirm or report a problem; support and dispute screens; notifications centre; payment screen; marketplace browse, search, product, single-vendor order; business directory; out-of-zone dead-end screen; empty states.
+Password reset and resend-confirmation; protected routes; saved addresses and profile; tracking after payment (runner first name and status); completion, confirm or report a problem; support and dispute screens; notifications centre; payment screen; approved vendor onboarding and server-backed shops/products; real single-vendor order submission; vendor operations dashboard; out-of-zone dead-end screen; empty states.
 
 ## Runner (Wireframe)
 Task list with offer cards at the top: "New offer" tag, countdown, category, pickup and drop-off areas only, time window, item type, payout `[PAYOUT]`, Accept task. Full address unlocks after accepting. Active task card with Ask OJAH reasons (see decisions), proof upload (receipt, pickup, completion), and report issue. Not designed: onboarding, task detail, history, earnings (only if payout model approved), "Taken" and "Expired" states, OTP entry on handover.
@@ -35,5 +44,5 @@ Task list with offer cards at the top: "New offer" tag, countdown, category, pic
 ## Admin (Wireframe)
 Desktop layout. Relay queue banner at top (waiting items with timers). Left: request list with tabs New, Quoted, Paid. Centre: errand detail (items, customer WhatsApp with one-tap message, quote, relay log). Right: push panel (recipients, payout, reason if changed, expiry, notes, Push to runners, live offer status, fallbacks: widen pool, raise payout, assign directly). Not designed: quote builder, runner and vendor approval, listing moderation, zone and fee settings, refunds, disputes, reports, audit log, staff roles.
 
-## Marketplace and vendor dashboard, Not designed
-Per PRD sections 6 and 8: browse by category, keyword search, product detail with vendor info, single-vendor order request, vendor listing management, order accept or reject and status updates, directory profiles.
+## Marketplace and vendor dashboard
+The customer marketplace and business shop have UI previews for browsing sample vendors, creating multiple local demo shops, and managing each shop's products. Per PRD sections 6 and 8, the live marketplace still needs approved vendor profiles, authenticated business accounts, durable image/product storage, product detail and order APIs, real order submission, and a vendor dashboard for listing management and order status updates.
