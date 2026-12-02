@@ -6,8 +6,8 @@ Canvas: https://claude.ai/artifact/J4KZu2zheuqXrWmKxYDwFG
 ## Customer
 
 ### Home (`/`), Built
-Header: logo left, account avatar right, and an honest test-project/manual-review notice. Green hero with headline "What can we run for you today?", free-text box, common errand suggestions, helper line, and orange "Request an errand" button. Quick start: Shopping, Pickup and drop-off, Personal errands, Business, and Other (horizontal scroll, each sets the category). How-it-works steps and a marketplace row. Subtle entrance and illustration motion; animations respect reduced-motion preferences. Bottom nav.
-Behaviour: submitting the box or tapping a suggestion or category stores it in the draft and opens `/request/details`. Common suggestions also set the matching category. Suggestions remain static; they are not based on customer history or time of day. No featured vendors until location data is reliable.
+Responsive OJAH introduction with a mobile account header and desktop site navigation. Includes an interactive hero service selector with animated service details and previous/next controls, free-text request input, five service cards, an about section, request-flow explanation, sample marketplace feature, and a closing request CTA. It does not show a preview-mode banner; sample marketplace data and unavailable follow-up features remain clearly identified. Motion respects reduced-motion preferences.
+Behaviour: submitting the hero form opens `/request/details` with the selected service category and entered description (or that service's example when available). Hero chips update the selected service details; service cards open the request form with their category. The marketplace link opens `/market`; demo catalog and prices are clearly identified as samples.
 
 ### Request step 1, details (`/request/details`), Built
 Category chips (Shopping, Pickup and drop-off, Personal, Business, Other). Fields: What should we get? (required, min 3 chars, prefilled from home), Where from (optional), Budget in naira (digits only, optional), If an item is unavailable: Ask me first (default), Pick similar, Skip it.
