@@ -38,17 +38,18 @@ export function Home() {
 
   return (
     <>
-      <header className="home-enter flex items-center justify-between px-5 pt-4 pb-3">
+      <header className="home-enter mx-auto flex w-full max-w-7xl items-center justify-between px-5 pt-4 pb-3 md:hidden">
         <img src={logo} alt="OJAH, Every Market, One Place" className="h-[50px] w-auto" />
         <Link to="/account" aria-label="Account" className="flex size-11 items-center justify-center rounded-full border-[1.5px] border-line bg-white text-brand-900 transition-transform hover:scale-105 active:scale-95">
           <Icon name="user" size={20} />
         </Link>
       </header>
-      <p role="status" className="home-enter home-enter-delay-1 mx-5 mb-3 rounded-xl bg-accent-100 px-3 py-2 text-center text-xs font-semibold text-[#5a2b00]">
+      <p role="status" className="home-enter home-enter-delay-1 mx-auto mb-3 w-[calc(100%-2.5rem)] max-w-7xl rounded-xl bg-accent-100 px-3 py-2 text-center text-xs font-semibold text-[#5a2b00] md:mt-6 md:mb-5 md:px-5 md:py-3 md:text-sm">
         Test project · Errand requests are saved to Supabase for manual review.
       </p>
 
-      <section aria-labelledby="hero" className="home-enter home-enter-delay-2 relative mx-4 flex flex-col gap-3.5 overflow-hidden rounded-[28px] bg-brand-900 p-5 text-white">
+      <main className="home-content mx-auto flex w-full max-w-7xl flex-1 flex-col gap-4 px-4 pb-8 md:grid md:grid-cols-[minmax(0,1.35fr)_minmax(340px,0.85fr)] md:items-start md:gap-6 md:px-8 md:pb-12">
+      <section aria-labelledby="hero" className="home-hero home-enter home-enter-delay-2 relative mx-0 flex flex-col gap-3.5 overflow-hidden rounded-[28px] bg-brand-900 p-5 text-white md:min-h-[590px] md:justify-center md:gap-5 md:p-10">
         <svg width="150" height="120" viewBox="0 0 150 120" aria-hidden="true" className="home-pin absolute -right-1.5 top-3.5">
           <rect x="2" y="30" width="46" height="7" rx="3.5" fill="#f87000" />
           <rect x="14" y="46" width="34" height="7" rx="3.5" fill="#f87000" opacity=".8" />
@@ -58,8 +59,8 @@ export function Home() {
           <circle cx="96" cy="50" r="6" fill="#fff" />
         </svg>
         <p className="relative text-xs font-semibold text-[#d4ead8]">EVERY MARKET, ONE PLACE</p>
-        <p className="relative mt-7 text-sm font-bold text-accent">Welcome to OJAH</p>
-        <h1 id="hero" className="relative -mt-1.5 max-w-65 text-[31px] leading-[1.1] font-extrabold tracking-tight">What can we run for you today?</h1>
+        <p className="relative mt-7 text-sm font-bold text-accent md:mt-0 md:text-base">Welcome to OJAH</p>
+        <h1 id="hero" className="relative -mt-1.5 max-w-65 text-[31px] leading-[1.1] font-extrabold tracking-tight md:mt-0 md:max-w-[12ch] md:text-5xl">What can we run for you today?</h1>
         <form onSubmit={onSubmit} className="relative flex flex-col gap-3.5">
           <div className="home-motion flex min-h-[54px] items-center gap-2.5 rounded-2xl bg-white px-3.5 text-brand-900 transition-shadow focus-within:ring-2 focus-within:ring-accent">
             <Icon name="sparkle" size={20} className="shrink-0 text-accent" />
@@ -89,15 +90,15 @@ export function Home() {
         </form>
       </section>
 
-      <section aria-labelledby="quick" className="home-enter home-enter-delay-3 mt-5 flex flex-col gap-3">
+      <section aria-labelledby="quick" className="home-quick home-enter home-enter-delay-3 mt-1 flex flex-col gap-3 md:mt-0 md:rounded-[24px] md:border-[1.5px] md:border-line md:bg-white md:p-5">
         <h2 id="quick" className="px-5 text-base font-extrabold">Quick start</h2>
-        <ul className="flex gap-2.5 overflow-x-auto px-4 pb-1.5">
+        <ul className="home-quick-list flex gap-2.5 overflow-x-auto px-4 pb-1.5 md:grid md:grid-cols-2 md:gap-3 md:overflow-visible md:px-0 md:pb-0">
           {quickStart.map((item, index) => (
             <li key={item.category} className="home-quick-card shrink-0" style={{ animationDelay: `${index * 65}ms` }}>
               <button
                 type="button"
                 onClick={() => start({ category: item.category })}
-                className="home-motion group flex min-h-[124px] w-29 flex-col gap-3.5 rounded-[20px] border-[1.5px] border-line bg-white p-3.5 text-left transition-all hover:-translate-y-1 hover:border-brand-900 hover:shadow-sm active:scale-[0.98]"
+                className="home-motion group flex min-h-[124px] w-29 flex-col gap-3.5 rounded-[20px] border-[1.5px] border-line bg-white p-3.5 text-left transition-all hover:-translate-y-1 hover:border-brand-900 hover:shadow-sm active:scale-[0.98] md:min-h-[112px] md:w-full md:p-4"
               >
                 <span className="flex size-11 items-center justify-center rounded-[14px] bg-brand-100 text-brand-900 transition-colors group-hover:bg-brand-900 group-hover:text-white">
                   <Icon name={item.icon} />
@@ -109,9 +110,9 @@ export function Home() {
         </ul>
       </section>
 
-      <section aria-labelledby="how-it-works" className="home-enter home-enter-delay-4 mx-4 mt-3 rounded-[22px] border-[1.5px] border-line bg-white p-4">
+      <section aria-labelledby="how-it-works" className="home-how home-enter home-enter-delay-4 mx-0 mt-0 rounded-[22px] border-[1.5px] border-line bg-white p-4 md:p-5">
         <h2 id="how-it-works" className="text-[15px] font-extrabold">Simple from start to finish</h2>
-        <ol className="mt-3 flex flex-col gap-3">
+        <ol className="mt-3 flex flex-col gap-3 md:grid md:grid-cols-3 md:gap-5">
           {[
             'Tell us what you need',
             'Review your request and delivery details',
@@ -125,7 +126,7 @@ export function Home() {
         </ol>
       </section>
 
-      <Link to="/market" className="home-enter home-enter-delay-4 mx-4 mt-3 flex items-center gap-3.5 rounded-[22px] border-[1.5px] border-line bg-white p-4 transition-all hover:-translate-y-0.5 hover:border-brand-900 hover:shadow-sm">
+      <Link to="/market" className="home-market home-enter home-enter-delay-4 mx-0 mt-0 flex items-center gap-3.5 rounded-[22px] border-[1.5px] border-line bg-white p-4 transition-all hover:-translate-y-0.5 hover:border-brand-900 hover:shadow-sm md:px-6 md:py-5">
         <span className="flex size-12 items-center justify-center rounded-2xl bg-accent-100 text-[#a84300]"><Icon name="store" size={24} /></span>
         <span className="flex-1">
           <span className="block text-[15px] font-bold">Marketplace</span>
@@ -133,6 +134,7 @@ export function Home() {
         </span>
         <Icon name="chevron" size={20} className="text-muted" />
       </Link>
+      </main>
     </>
   )
 }

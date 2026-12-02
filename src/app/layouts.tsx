@@ -5,8 +5,8 @@ import { BusinessShopProvider } from '../features/marketplace/BusinessShopProvid
 import { DraftProvider } from '../features/errands/draft'
 import { AuthProvider } from '../features/auth/AuthProvider'
 
-/** Mobile-first column. On wide screens the app stays a centred phone-width column. */
-const column = 'mx-auto flex min-h-dvh w-full max-w-[480px] flex-col bg-ground'
+/** Keeps mobile screens compact while letting the customer app use desktop space. */
+const column = 'mx-auto flex min-h-dvh w-full max-w-[480px] flex-col bg-ground md:max-w-none'
 
 export function RootLayout() {
   return (
@@ -22,9 +22,9 @@ export function RootLayout() {
 
 export function AppLayout() {
   return (
-    <div className={`${column} pb-28`}>
-      <Outlet />
+    <div className={`${column} pb-28 lg:pb-12`}>
       <BottomNav />
+      <Outlet />
     </div>
   )
 }
@@ -41,7 +41,7 @@ export function RequestLayout() {
   if (index === -1) return <div className={column}><Outlet /></div>
 
   return (
-    <div className={`${column} px-5 pt-4`}>
+    <div className={`${column} px-5 pt-4 md:max-w-[760px]`}>
       <header className="flex items-center gap-3">
         <button
           type="button"

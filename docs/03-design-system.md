@@ -23,14 +23,14 @@ Rule: **text on the orange accent is dark (`ink`), never white** (white fails co
 Plus Jakarta Sans, weights 400 to 800. Page title 26px/800, hero 31px/800 with tight tracking, section title 16px/800, body 14 to 15px, labels 13px/700, helper and meta 12 to 12.5px. Sentence case everywhere. No all-caps labels.
 
 ## Shape and spacing
-Radius: inputs and buttons 14 to 18px, cards 20 to 22px, hero 28px, nav 24px. Page padding 20px (16px for full-bleed cards). Phone column max width 480px, centred on wide screens. Cards use a 1.5px `line` border, minimal shadow.
+Radius: inputs and buttons 14 to 18px, cards 20 to 22px, hero 28px, nav 24px. Page padding 20px (16px for full-bleed cards). Mobile keeps a compact phone-first layout; at desktop widths the app expands to a centred 1280px content area with top navigation, responsive grids, and readable page-specific widths. Cards use a 1.5px `line` border, minimal shadow.
 
 ## Components (`src/components/`)
 - `Button`: variants primary (orange), secondary (white, bordered), soft (green tint); sizes md (56px, full width) and sm (44px).
 - `Input`, `Textarea` (`ui/Field.tsx`): label above, hint or error below, `aria-invalid` and `aria-describedby` wired, 52px minimum height.
 - `ChoiceGroup`: radio-based single choice; `chip` variant (wrapping pills, green when selected) and `segment` variant (one row, tinted when selected).
 - `Icon`: inline stroke icons, 2px stroke. Add new icons to the path map.
-- `BottomNav`: floating dark green pill, five items (Home, Errands, Market, Activity, Account), active item orange.
+- `BottomNav`: floating dark green pill on mobile, replaced by a branded top navigation on desktop; five items (Home, Errands, Market, Activity, Account), active item orange/green.
 - `StepShell` (`features/errands`): heading, fields, pinned primary action.
 
 ## Patterns

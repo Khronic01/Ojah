@@ -181,7 +181,7 @@ export function BusinessShop() {
   }
 
   return (
-    <main className="flex flex-1 flex-col gap-4 px-4 pt-5 pb-8">
+    <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-4 px-4 pt-5 pb-8 md:gap-6 md:px-8 md:pt-8">
       <header className="px-1">
         <p className="text-sm font-bold text-muted">Business shop</p>
         <h1 className="mt-1 text-[26px] leading-tight font-extrabold tracking-tight">

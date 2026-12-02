@@ -84,7 +84,7 @@ export function Account() {
 
   return (
     <>
-      <header className="px-4 pt-4 pb-4">
+      <header className="mx-auto w-full max-w-3xl px-4 pt-4 pb-4 md:pt-8">
         <div className="relative overflow-hidden rounded-[26px] bg-brand-900 p-5 text-white">
           <div className="flex items-start justify-between gap-4">
             <div>
@@ -106,7 +106,7 @@ export function Account() {
         </div>
       </header>
 
-      <main className="flex flex-1 flex-col gap-4 px-4 pb-8">
+      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-4 px-4 pb-8 md:pb-12">
         <div
           role={accountSetupIssue ? 'alert' : 'status'}
           className={`flex items-start gap-3 rounded-[20px] px-4 py-3.5 text-[13px] leading-snug ${

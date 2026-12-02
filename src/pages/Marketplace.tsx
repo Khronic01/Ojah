@@ -111,7 +111,7 @@ export function Marketplace() {
   }
 
   return (
-    <main className="flex flex-1 flex-col gap-4 px-4 pt-5 pb-8">
+    <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-4 px-4 pt-5 pb-8 md:gap-6 md:px-8 md:pt-8">
       <header className="px-1">
         <p className="text-sm font-bold text-muted">Marketplace</p>
         <h1 className="mt-1 text-[26px] leading-tight font-extrabold tracking-tight">Local businesses and vendors</h1>
@@ -157,7 +157,8 @@ export function Marketplace() {
             </div>
 
             {visibleVendors.length > 0 ? (
-              visibleVendors.map((vendor) => (
+              <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+              {visibleVendors.map((vendor) => (
                 <article key={vendor.id} className="rounded-[22px] border-[1.5px] border-line bg-white p-4">
                   <div className="flex items-start gap-3">
                     <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-brand-100 text-brand-900">
@@ -185,6 +186,8 @@ export function Marketplace() {
                   </div>
                 </article>
               ))
+              }
+              </div>
             ) : (
               <div className="rounded-[22px] border-[1.5px] border-line bg-white px-5 py-8 text-center">
                 <h3 className="font-extrabold">No demo listings found</h3>
@@ -253,6 +256,7 @@ export function Marketplace() {
 
           <div className="flex flex-col gap-3">
             <h3 className="px-1 text-base font-extrabold">{selectedVendor.isDemoShop ? 'Products' : 'Sample products'}</h3>
+            <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
             {selectedVendor.products.map((product) => {
               const quantity = quantities[product.id] ?? 0
               const blockedByOtherVendor = !!basketVendorId && basketVendorId !== selectedVendor.id
@@ -314,6 +318,7 @@ export function Marketplace() {
                 </article>
               )
             })}
+            </div>
           </div>
         </section>
       )}
