@@ -8,7 +8,7 @@
 5. Admin console: queue, quote builder, push panel, relay queue.
 6. Runner app: offers, tasks, Ask OJAH, proof upload, OTP handover.
 7. Payments integration, webhooks, reconciliation. Email notifications.
-8. **Preview built:** marketplace browse/search, sample catalog, multiple demo shops, product uploads, and one-vendor request preview. Connect vendor authentication, approved vendor data, durable product/image storage, real order processing, and vendor operations.
+8. **Marketplace demo removed:** `/market` and `/business/shop` no longer present fictional listings or browser-only shops. Next: vendor authentication, approved vendor data, durable product/image storage, real order processing, and vendor operations.
 9. QA on mobile sizes, security checks, pilot readiness (see launch gates in the brief).
 
 ## Errand status machine (proposed, confirm before building)

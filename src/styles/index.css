@@ -73,7 +73,56 @@
   }
 }
 
+@keyframes home-card-glow {
+  0%, 100% {
+    box-shadow: 0 12px 28px color-mix(in srgb, var(--color-brand-900) 10%, transparent),
+      0 0 0 0 color-mix(in srgb, var(--color-accent) 12%, transparent);
+  }
+  50% {
+    box-shadow: 0 14px 30px color-mix(in srgb, var(--color-brand-900) 14%, transparent),
+      0 0 0 5px color-mix(in srgb, var(--color-accent) 9%, transparent);
+  }
+}
+
+.home-errand-gallery {
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+}
+
+.home-errand-gallery::-webkit-scrollbar {
+  display: none;
+}
+
+.home-errand-card {
+  flex-basis: min(84vw, 340px);
+  scroll-snap-align: start;
+  transition: transform 260ms ease, box-shadow 260ms ease;
+}
+
+.home-errand-card:hover,
+.home-errand-card:focus-visible {
+  transform: translateY(-4px);
+  animation: home-card-glow 1.8s ease-in-out infinite;
+}
+
+@media (min-width: 640px) {
+  .home-errand-card {
+    flex-basis: calc((100% - 1rem) / 2);
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-errand-card {
+    flex-basis: calc((100% - 2rem) / 3);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  .home-errand-gallery {
+    scroll-behavior: smooth;
+  }
+
   .home-enter,
   .home-service-card,
   .home-step-card {
@@ -116,8 +165,19 @@
   }
 
   .home-motion:hover,
-  .home-motion:active {
+  .home-motion:active,
+  .home-motion:hover *,
+  .home-motion:active * {
     transform: none !important;
+  }
+
+  .home-errand-gallery {
+    scroll-behavior: auto;
+  }
+
+  .home-errand-card:hover,
+  .home-errand-card:focus-visible {
+    animation: none !important;
   }
 
   .home-enter,

@@ -1,7 +1,11 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import businessErrandsImage from '../assets/errands/business-errands.webp'
+import marketShoppingImage from '../assets/errands/market-shopping.webp'
 import logo from '../assets/ojah-logo.png'
+import parcelPickupImage from '../assets/errands/parcel-pickup.webp'
+import personalErrandsImage from '../assets/errands/personal-errands.webp'
 import { Icon } from '../components/Icon'
 import type { IconName } from '../components/Icon'
 import { useDraft } from '../features/errands/draft'
@@ -13,6 +17,7 @@ const services: {
   description: string
   example: string
   icon: IconName
+  image?: string
 }[] = [
   {
     category: 'shopping',
@@ -20,6 +25,7 @@ const services: {
     description: 'Market and shop shopping requests.',
     example: 'Groceries from the market',
     icon: 'basket',
+    image: marketShoppingImage,
   },
   {
     category: 'pickup',
@@ -27,6 +33,7 @@ const services: {
     description: 'Requests to collect and deliver an item.',
     example: 'Pick up a package',
     icon: 'package',
+    image: parcelPickupImage,
   },
   {
     category: 'personal',
@@ -34,6 +41,7 @@ const services: {
     description: 'Everyday tasks that need an extra hand.',
     example: 'Run a personal errand',
     icon: 'pin',
+    image: personalErrandsImage,
   },
   {
     category: 'business',
@@ -41,6 +49,7 @@ const services: {
     description: 'Errand requests for local businesses.',
     example: 'Help with a business task',
     icon: 'briefcase',
+    image: businessErrandsImage,
   },
   {
     category: 'other',
@@ -50,6 +59,10 @@ const services: {
     icon: 'sparkle',
   },
 ]
+
+const featuredServices = services.filter(
+  (service): service is typeof service & { image: string } => Boolean(service.image),
+)
 
 const steps = [
   {
@@ -75,6 +88,7 @@ const steps = [
 export function Home() {
   const { update } = useDraft()
   const navigate = useNavigate()
+  const errandGalleryRef = useRef<HTMLDivElement>(null)
   const [text, setText] = useState('')
   const [activeServiceIndex, setActiveServiceIndex] = useState(0)
   const activeService = services[activeServiceIndex]
@@ -94,6 +108,25 @@ export function Home() {
 
   function moveService(direction: number) {
     setActiveServiceIndex((index) => (index + direction + services.length) % services.length)
+  }
+
+  function scrollErrandGallery(direction: -1 | 1) {
+    const gallery = errandGalleryRef.current
+    const firstCard = gallery?.querySelector<HTMLElement>('[data-errand-slide]')
+    if (!gallery || !firstCard) return
+
+    const maxScroll = gallery.scrollWidth - gallery.clientWidth
+    const step = firstCard.offsetWidth + 16
+    const atStart = gallery.scrollLeft <= 1
+    const atEnd = gallery.scrollLeft >= maxScroll - 1
+    let nextPosition: number
+    if (direction > 0) {
+      nextPosition = atEnd ? 0 : Math.min(maxScroll, gallery.scrollLeft + step)
+    } else {
+      nextPosition = atStart ? maxScroll : Math.max(0, gallery.scrollLeft - step)
+    }
+
+    gallery.scrollTo({ left: nextPosition })
   }
 
   return (
@@ -230,35 +263,78 @@ export function Home() {
           </div>
         </section>
 
-        <section aria-labelledby="services-heading" className="home-section home-enter home-enter-delay-2">
-          <div className="mb-5 flex flex-col gap-2 md:mb-7 md:flex-row md:items-end md:justify-between">
+        <section aria-labelledby="errand-gallery-heading" className="home-section home-enter home-enter-delay-2">
+          <div className="mb-5 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between md:mb-7">
             <div>
-              <p className="text-xs font-extrabold tracking-[0.14em] text-brand-900">HOW WE CAN HELP</p>
-              <h2 id="services-heading" className="mt-2 text-2xl font-extrabold tracking-tight md:text-3xl">
-                Everyday tasks, all in one place.
+              <p className="text-xs font-extrabold tracking-[0.14em] text-brand-900">PICK A STARTING POINT</p>
+              <h2 id="errand-gallery-heading" className="mt-2 text-2xl font-extrabold tracking-tight md:text-3xl">
+                What would you like to get done?
               </h2>
+              <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted">
+                Choose an errand to start a request. Service-area availability is reviewed after submission.
+              </p>
             </div>
-            <p className="max-w-lg text-sm leading-relaxed text-muted">
-              Choose a request type to start. You can review and edit the details before submitting.
-            </p>
+            <div className="flex shrink-0 gap-2 self-end">
+              <button
+                type="button"
+                aria-label="Show previous errand types"
+                aria-controls="errand-gallery"
+                onClick={() => scrollErrandGallery(-1)}
+                className="home-motion flex size-11 items-center justify-center rounded-full border-[1.5px] border-line bg-white text-brand-900 transition-colors hover:border-brand-900 hover:bg-brand-100"
+              >
+                <Icon name="back" size={19} />
+              </button>
+              <button
+                type="button"
+                aria-label="Show more errand types"
+                aria-controls="errand-gallery"
+                onClick={() => scrollErrandGallery(1)}
+                className="home-motion flex size-11 items-center justify-center rounded-full border-[1.5px] border-line bg-white text-brand-900 transition-colors hover:border-brand-900 hover:bg-brand-100"
+              >
+                <Icon name="arrow" size={19} />
+              </button>
+            </div>
           </div>
-          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-            {services.map((service, index) => (
-              <li key={service.category} className="home-service-card" style={{ animationDelay: `${index * 65}ms` }}>
-                <button
-                  type="button"
-                  onClick={() => start({ category: service.category })}
-                  className="home-motion group flex min-h-[164px] w-full flex-col items-start rounded-[22px] border-[1.5px] border-line bg-white p-4 text-left transition-all hover:-translate-y-1 hover:border-brand-900 hover:shadow-md md:min-h-[188px] md:p-5"
-                >
-                  <span className="flex size-12 items-center justify-center rounded-2xl bg-brand-100 text-brand-900 transition-colors group-hover:bg-brand-900 group-hover:text-white">
-                    <Icon name={service.icon} size={23} />
+
+          <div
+            ref={errandGalleryRef}
+            id="errand-gallery"
+            role="group"
+            aria-label="Featured errand types"
+            className="home-errand-gallery flex gap-4 overflow-x-auto pb-5"
+          >
+            {featuredServices.map((service, index) => (
+              <button
+                key={service.category}
+                type="button"
+                data-errand-slide
+                onClick={() => start({ category: service.category })}
+                className="home-motion home-errand-card group relative flex h-[330px] shrink-0 snap-start flex-col overflow-hidden rounded-[24px] text-left text-white shadow-md sm:h-[360px] lg:h-[390px]"
+                style={{ animationDelay: `${index * 80}ms` }}
+              >
+                <img
+                  src={service.image}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  className="absolute inset-0 size-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-brand-900/95 via-brand-900/35 to-brand-900/5" />
+                <span className="relative m-4 inline-flex min-h-10 items-center gap-2 self-start rounded-full border border-white/35 bg-white/15 px-3 text-xs font-bold text-white backdrop-blur-md">
+                  <Icon name={service.icon} size={16} />
+                  {service.label}
+                </span>
+                <span className="relative mt-auto flex flex-col items-start p-5 sm:p-6">
+                  <span className="text-lg font-extrabold tracking-tight sm:text-xl">{service.label}</span>
+                  <span className="mt-1.5 max-w-[28ch] text-sm leading-relaxed text-white/85">{service.description}</span>
+                  <span className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-xl bg-accent px-4 text-sm font-extrabold text-ink transition-transform group-hover:translate-x-1">
+                    Start a request <Icon name="arrow" size={17} />
                   </span>
-                  <span className="mt-4 text-sm font-extrabold">{service.label}</span>
-                  <span className="mt-1.5 text-xs leading-relaxed text-muted">{service.description}</span>
-                </button>
-              </li>
+                </span>
+              </button>
             ))}
-          </ul>
+          </div>
+          <p className="mt-1 text-xs font-semibold text-muted sm:hidden">Swipe to explore more errands</p>
         </section>
 
         <section aria-labelledby="about-heading" className="grid gap-5 rounded-[26px] border-[1.5px] border-line bg-white p-5 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:items-center md:gap-12 md:p-9">
@@ -302,10 +378,10 @@ export function Home() {
               <Icon name="store" size={24} />
             </span>
             <div>
-              <p className="text-xs font-extrabold tracking-[0.12em] text-[#7b3b00]">SAMPLE MARKETPLACE</p>
-              <h2 id="market-heading" className="mt-1 text-lg font-extrabold md:text-xl">Discover local businesses and sample products.</h2>
+              <p className="text-xs font-extrabold tracking-[0.12em] text-[#7b3b00]">LOCAL MARKETPLACE</p>
+              <h2 id="market-heading" className="mt-1 text-lg font-extrabold md:text-xl">Local business listings are coming soon.</h2>
               <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-[#5a2b00]">
-                Browse sample vendor listings and prices. Orders and live business profiles are not available yet.
+                We will show vendor profiles and product details here when live listings are connected. Marketplace orders are not available yet.
               </p>
             </div>
           </div>
@@ -313,7 +389,7 @@ export function Home() {
             to="/market"
             className="relative z-10 mt-4 flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-brand-900 px-5 text-sm font-extrabold text-white transition-transform hover:-translate-y-0.5 md:mt-0 md:w-auto md:shrink-0"
           >
-            Explore the marketplace <Icon name="arrow" size={18} />
+            Marketplace status <Icon name="arrow" size={18} />
           </Link>
           <span aria-hidden="true" className="home-market-orbit absolute -right-10 -bottom-24 size-64 rounded-full border-[24px] border-white/35" />
         </section>

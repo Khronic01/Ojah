@@ -10,7 +10,7 @@ Tagline: "Every Market, One Place."
 - `npm install`, `npm run dev` (http://localhost:5173), `npm run build` (type-check + build), `npm run lint`
 
 ## Stack
-Vite, React 19, TypeScript, Tailwind CSS v4 (tokens in `src/styles/index.css`), react-router-dom, react-hook-form + zod. No backend chosen yet: all server calls go through `src/features/errands/api.ts` (mocked).
+Vite, React 19, TypeScript, Tailwind CSS v4 (tokens in `src/styles/index.css`), react-router-dom, react-hook-form + zod. Supabase Auth and errand intake are connected; errand server calls go through `src/features/errands/api.ts`. Marketplace and operations backends are not implemented.
 
 ## Where things live
 - `src/app/` router and layouts
@@ -40,6 +40,6 @@ Vite, React 19, TypeScript, Tailwind CSS v4 (tokens in `src/styles/index.css`), 
 - Use design tokens (`bg-brand-900`, `bg-accent`, `text-muted`), not raw hex.
 - Real `<button>`, `<a>`, `<label>`, radio and checkbox inputs. Minimum 44px touch targets. Visible focus.
 - One zod schema per form step, validation messages say how to fix the problem.
-- Keep API function signatures stable when replacing mocks.
+- Keep API function signatures stable when replacing backend implementations.
 - Sentence case copy. Buttons say what they do ("Submit request", not "Submit").
 - Small, feature-organised files. Do not add a dependency without a reason.

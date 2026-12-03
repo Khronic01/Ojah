@@ -1,7 +1,7 @@
 # OJAH Web (MVP 1)
 
 Mobile-first customer web app for OJAH. Built with Vite, React, TypeScript and Tailwind CSS v4.
-The current preview includes the home screen, errand request flow, account UI, and marketplace browsing.
+The app includes the home screen, errand request flow, account UI, and an honest marketplace-unavailable state.
 
 ## Start here
 
@@ -20,7 +20,7 @@ Open the app in your browser's mobile device view (F12, then the device toolbar)
 
 The `/account` route uses Supabase Auth for email/password sign-up and sign-in. Errand requests are saved through a validated Supabase database function and remain pending manual service-zone review. An operations queue and runner dispatch are not connected yet.
 
-The `/market` route has searchable sample businesses, products, and prices. The `/business/shop` route lets you create multiple demo shops, manage each shop's products, and add up to six images per product. Shop data exists in memory only while the app is open and is discarded on reload; real vendors cannot publish to customers until backend storage and authentication are connected. Order requests are preview-only.
+The `/market` route does not show fictional businesses, products, or prices. It explains that live vendor profiles, listings, and ordering are not connected yet. The `/business/shop` route is an unavailable-state notice; there is no vendor publishing flow. The current Supabase schema supports authentication and errand intake only, not a complete live marketplace or end-to-end errand service.
 
 ## Environment variables
 
@@ -39,7 +39,7 @@ src/
   features/
     auth/         Supabase Auth sign-up, sign-in, and session state
     errands/      request flow: schema (zod), draft state, Supabase API, step screens
-    marketplace/  sample catalog and browser-session shop state
+    marketplace/  marketplace availability screen
   pages/          top-level screens (Home, Account, Marketplace, Placeholder)
   styles/         Tailwind entry and design tokens (@theme)
 ```
@@ -49,7 +49,7 @@ src/
 - **Design tokens** live in `src/styles/index.css` under `@theme`. Use `bg-brand-900`, `bg-accent`, `text-muted`, never raw hex in components.
 - **Forms** use react-hook-form with a zod schema per step (`features/errands/schema.ts`). Validation messages say how to fix the problem.
 - **Accessibility floor**: real `<button>`, `<a>`, `<label>` and radio inputs, 44px minimum touch targets, visible focus.
-- **API seam**: all server calls go through `features/errands/api.ts`. Errand submission uses Supabase RPC; service-zone review, operations workflows, and other features remain unimplemented.
+- **API seam**: errand server calls go through `features/errands/api.ts`. Errand submission uses Supabase RPC; service-zone review, operations workflows, and marketplace features remain unimplemented.
 - **Server is the authority.** The service-zone check, role checks and price calculations in the UI are conveniences only. The backend must enforce them.
 
 ## Not built yet

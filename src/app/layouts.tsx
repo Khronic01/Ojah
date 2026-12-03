@@ -1,7 +1,6 @@
 import { Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { BottomNav } from '../components/BottomNav'
 import { Icon } from '../components/Icon'
-import { BusinessShopProvider } from '../features/marketplace/BusinessShopProvider'
 import { DraftProvider } from '../features/errands/draft'
 import { AuthProvider } from '../features/auth/AuthProvider'
 
@@ -11,11 +10,9 @@ const column = 'mx-auto flex min-h-dvh w-full max-w-[480px] flex-col bg-ground m
 export function RootLayout() {
   return (
     <AuthProvider>
-      <BusinessShopProvider>
-        <DraftProvider>
-          <Outlet />
-        </DraftProvider>
-      </BusinessShopProvider>
+      <DraftProvider>
+        <Outlet />
+      </DraftProvider>
     </AuthProvider>
   )
 }

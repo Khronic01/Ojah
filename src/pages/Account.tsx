@@ -176,24 +176,6 @@ export function Account() {
           </p>
         )}
 
-        <section className="flex items-center gap-3.5 rounded-[22px] border-[1.5px] border-line bg-white p-4">
-          <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-accent-100 text-[#a84300]">
-            <Icon name="briefcase" size={21} />
-          </span>
-          <div className="min-w-0 flex-1">
-            <h2 className="text-[14px] font-extrabold">Have a business?</h2>
-            <p className="mt-1 text-xs leading-relaxed text-muted">
-              Explore demo shops and product listings.
-            </p>
-          </div>
-          <Link
-            to="/business/shop"
-            className="flex min-h-11 shrink-0 items-center gap-1 rounded-xl px-2 text-xs font-bold text-brand-900 focus-visible:outline"
-          >
-            Explore <Icon name="chevron" size={17} />
-          </Link>
-        </section>
-
         {!session && (
           <Link
             to="/request/details"

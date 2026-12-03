@@ -5,6 +5,15 @@ Visual source of truth: the design canvas https://claude.ai/artifact/J4KZu2zheuq
 ## Brand
 Logo: `src/assets/ojah-logo.png` (flat PNG, dark green lettering, orange accents). It works on light backgrounds only. A white or SVG version is needed for dark backgrounds. Tagline: "Every Market, One Place."
 
+The Home errand carousel uses locally bundled Unsplash and Pexels photos from `src/assets/errands/`. They are illustrative category imagery only, not OJAH vendors, customers, or proof of service availability.
+
+| Asset | Source |
+|---|---|
+| `market-shopping.webp` | [Unsplash photo](https://images.unsplash.com/photo-1542838132-92c53300491e), [license](https://unsplash.com/license) |
+| `personal-errands.webp` | [Unsplash photo](https://images.unsplash.com/photo-1483985988355-763728e1935b), [license](https://unsplash.com/license) |
+| `parcel-pickup.webp` | [Pexels photo](https://images.pexels.com/photos/4391470/pexels-photo-4391470.jpeg), [license](https://www.pexels.com/license) |
+| `business-errands.webp` | [Pexels photo](https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg), [license](https://www.pexels.com/license) |
+
 ## Colour tokens
 | Token | Hex | Use |
 |---|---|---|

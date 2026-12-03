@@ -4,7 +4,6 @@ import { Location } from '../features/errands/Location'
 import { Review } from '../features/errands/Review'
 import { Sent } from '../features/errands/Sent'
 import { Account } from '../pages/Account'
-import { BusinessShop } from '../pages/BusinessShop'
 import { Home } from '../pages/Home'
 import { Marketplace } from '../pages/Marketplace'
 import { Placeholder } from '../pages/Placeholder'
@@ -23,7 +22,10 @@ export const router = createBrowserRouter([
             element: <Placeholder title="Your errands" description="Your requests and updates will appear here when the live OJAH service is connected." />,
           },
           { path: 'market', element: <Marketplace /> },
-          { path: 'business/shop', element: <BusinessShop /> },
+          {
+            path: 'business/shop',
+            element: <Placeholder title="Business publishing is not available yet" description="Live business accounts and product listings are not connected. No demo shops are shown." />,
+          },
           {
             path: 'activity',
             element: <Placeholder title="Activity" description="Live request updates and tracking will be available when request processing is connected." />,
