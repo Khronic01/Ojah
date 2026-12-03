@@ -3,7 +3,10 @@ import { Details } from '../features/errands/Details'
 import { Location } from '../features/errands/Location'
 import { Review } from '../features/errands/Review'
 import { Sent } from '../features/errands/Sent'
+import { Admin } from '../features/admin/Admin'
+import { PasswordReset } from '../features/auth/PasswordReset'
 import { Account } from '../pages/Account'
+import { Errands } from '../pages/Errands'
 import { Home } from '../pages/Home'
 import { Marketplace } from '../pages/Marketplace'
 import { Placeholder } from '../pages/Placeholder'
@@ -13,14 +16,13 @@ export const router = createBrowserRouter([
   {
     element: <RootLayout />,
     children: [
+      { path: 'admin', element: <Admin /> },
+      { path: 'account/reset-password', element: <PasswordReset /> },
       {
         element: <AppLayout />,
         children: [
           { index: true, element: <Home /> },
-          {
-            path: 'errands',
-            element: <Placeholder title="Your errands" description="Your requests and updates will appear here when the live OJAH service is connected." />,
-          },
+          { path: 'errands', element: <Errands /> },
           { path: 'market', element: <Marketplace /> },
           {
             path: 'business/shop',

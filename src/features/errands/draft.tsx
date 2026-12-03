@@ -11,7 +11,10 @@ const DraftContext = createContext<Ctx | null>(null)
 function load(): ErrandDraft {
   try {
     const raw = sessionStorage.getItem(KEY)
-    return raw ? { ...emptyDraft, ...JSON.parse(raw) } : emptyDraft
+    if (!raw) return emptyDraft
+    const saved = JSON.parse(raw) as Partial<ErrandDraft> & { whatsapp?: unknown }
+    delete saved.whatsapp
+    return { ...emptyDraft, ...saved }
   } catch {
     return emptyDraft
   }

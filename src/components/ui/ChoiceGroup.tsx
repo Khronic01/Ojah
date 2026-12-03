@@ -4,7 +4,7 @@ type Option<T extends string> = { value: T; label: string }
 
 type Props<T extends string> = {
   legend: string
-  value: T
+  value: T | ''
   onChange: (value: T) => void
   options: Option<T>[]
   /** Chips wrap and fill green when chosen; segments share one row and are tinted. */

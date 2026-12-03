@@ -6,6 +6,8 @@ export type AuthContextValue = {
   configurationError: string
   loading: boolean
   session: Session | null
+  passwordRecovery: boolean
+  clearPasswordRecovery: () => void
 }
 
 export const AuthContext = createContext<AuthContextValue | null>(null)

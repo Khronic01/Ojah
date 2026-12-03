@@ -18,13 +18,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   })
   const [session, setSession] = useState<Session | null>(null)
+  const [passwordRecovery, setPasswordRecovery] = useState(false)
   const [loading, setLoading] = useState(Boolean(configuration.client))
 
   useEffect(() => {
     if (!configuration.client) return
 
-    const { data: { subscription } } = configuration.client.auth.onAuthStateChange((_event, nextSession) => {
+    const { data: { subscription } } = configuration.client.auth.onAuthStateChange((event, nextSession) => {
       setSession(nextSession)
+      if (event === 'PASSWORD_RECOVERY') setPasswordRecovery(true)
+      if (event === 'SIGNED_OUT') setPasswordRecovery(false)
       setLoading(false)
     })
 
@@ -32,7 +35,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [configuration])
 
   return (
-    <AuthContext value={{ configured: isSupabaseConfigured, configurationError: configuration.error, loading, session }}>
+    <AuthContext value={{
+      configured: isSupabaseConfigured,
+      configurationError: configuration.error,
+      loading,
+      session,
+      passwordRecovery,
+      clearPasswordRecovery: () => setPasswordRecovery(false),
+    }}>
       {children}
     </AuthContext>
   )

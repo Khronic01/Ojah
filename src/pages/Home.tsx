@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import businessErrandsImage from '../assets/errands/business-errands.webp'
@@ -91,6 +91,9 @@ export function Home() {
   const errandGalleryRef = useRef<HTMLDivElement>(null)
   const [text, setText] = useState('')
   const [activeServiceIndex, setActiveServiceIndex] = useState(0)
+  const [isAutoplayEnabled, setIsAutoplayEnabled] = useState(
+    () => typeof window !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  )
   const activeService = services[activeServiceIndex]
 
   function start(patch: { description?: string; category?: Category }) {
@@ -110,7 +113,7 @@ export function Home() {
     setActiveServiceIndex((index) => (index + direction + services.length) % services.length)
   }
 
-  function scrollErrandGallery(direction: -1 | 1) {
+  const scrollErrandGallery = useCallback((direction: -1 | 1) => {
     const gallery = errandGalleryRef.current
     const firstCard = gallery?.querySelector<HTMLElement>('[data-errand-slide]')
     if (!gallery || !firstCard) return
@@ -127,7 +130,28 @@ export function Home() {
     }
 
     gallery.scrollTo({ left: nextPosition })
-  }
+  }, [])
+
+  useEffect(() => {
+    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)')
+
+    function onMotionPreferenceChange(event: MediaQueryListEvent) {
+      if (event.matches) setIsAutoplayEnabled(false)
+    }
+
+    motionPreference.addEventListener('change', onMotionPreferenceChange)
+    return () => motionPreference.removeEventListener('change', onMotionPreferenceChange)
+  }, [])
+
+  useEffect(() => {
+    if (!isAutoplayEnabled) return
+
+    const intervalId = window.setInterval(() => {
+      if (document.visibilityState === 'visible') scrollErrandGallery(1)
+    }, 5000)
+
+    return () => window.clearInterval(intervalId)
+  }, [isAutoplayEnabled, scrollErrandGallery])
 
   return (
     <>
@@ -293,6 +317,17 @@ export function Home() {
               >
                 <Icon name="arrow" size={19} />
               </button>
+              <button
+                type="button"
+                aria-label="Auto-play carousel"
+                aria-pressed={isAutoplayEnabled}
+                onClick={() => setIsAutoplayEnabled((enabled) => !enabled)}
+                className="home-motion flex min-h-11 items-center gap-2 rounded-full border-[1.5px] border-line bg-white px-3 text-xs font-bold text-brand-900 transition-colors hover:border-brand-900 hover:bg-brand-100"
+              >
+                <Icon name={isAutoplayEnabled ? 'pause' : 'play'} size={15} />
+                <span>Auto-play</span>
+                <span className="text-muted">{isAutoplayEnabled ? 'On' : 'Off'}</span>
+              </button>
             </div>
           </div>
 
@@ -302,6 +337,8 @@ export function Home() {
             role="group"
             aria-label="Featured errand types"
             className="home-errand-gallery flex gap-4 overflow-x-auto pb-5"
+            onMouseEnter={() => setIsAutoplayEnabled(false)}
+            onFocusCapture={() => setIsAutoplayEnabled(false)}
           >
             {featuredServices.map((service, index) => (
               <button

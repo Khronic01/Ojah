@@ -34,10 +34,19 @@ Cancelled, Failed/Unfulfilled and Disputed show as clear messages with a support
 
 ## Scope calls
 - Special assistance is not in the public MVP 1 UI.
-- Collect the WhatsApp-capable number at the **first errand request**, not at sign-up. Nigerian format (+234 or 0).
+- Collect and verify the customer phone number by SMS during KYC at sign-up. Use that number as the errand WhatsApp contact; do not ask for it again in the request flow. Nigerian format (+234 or 0).
 - Address entry always has a free-text **landmark** field. Lagos addresses are landmark-based.
 - Home hero has a free-text "describe your errand" box with suggestions. It prefills the request form. It is not an AI assistant (AI recommendations are out of scope for MVP 1).
-- Sign-in method in the PRD is email and password. **Open:** phone number or WhatsApp sign-in may suit Lagos better. Raise with founder.
+- Sign-in uses email and password; phone/WhatsApp sign-in is not selected.
+
+## Account signup and KYC
+- Sign-up and sign-in use email and password. Gmail addresses are accepted as email addresses; Google OAuth is not enabled.
+- At sign-up, users choose Customer, Runner, or Vendor / business. This is a requested account type, not a permission granted by the client.
+- Customers submit a verified email and phone number; phone verification uses Supabase SMS one-time codes.
+- Runner KYC: legal name, phone number, government-issued ID number and document, clear selfie, and home address.
+- Vendor/business KYC: business name and address; owner/director name, government ID number and document, clear selfie, and contact number; CAC registration number and document when registered.
+- All KYC applications need OJAH review. Customers cannot submit errands until their customer application is approved; guest requests are disabled. Runner and vendor accounts also need approval before they transact.
+- Identity documents are stored in private storage. The application is pending by default; only a trusted operations process may approve or reject it. Role permissions remain server-controlled.
 
 ## Open founder decisions (blocking real numbers)
 Launch neighbourhoods and radius; operating hours and after-hours policy; errand pricing formula and minimum fee; runner model (contract, compensation, accountability); purchase funding (prepayment or controlled float) and overage rules; whether runner payout is shown on offer cards; ops response-time commitment for runner requests (for example under 5 minutes) and ops staffing hours; marketplace payment timing and vendor commission; logistics partners; special assistance pilot; payment and maps providers; cancellation and refund policy; which marketplace categories to launch.

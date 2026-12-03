@@ -10,7 +10,7 @@ Tagline: "Every Market, One Place."
 - `npm install`, `npm run dev` (http://localhost:5173), `npm run build` (type-check + build), `npm run lint`
 
 ## Stack
-Vite, React 19, TypeScript, Tailwind CSS v4 (tokens in `src/styles/index.css`), react-router-dom, react-hook-form + zod. Supabase Auth and errand intake are connected; errand server calls go through `src/features/errands/api.ts`. Marketplace and operations backends are not implemented.
+Vite, React 19, TypeScript, Tailwind CSS v4 (tokens in `src/styles/index.css`), react-router-dom, react-hook-form + zod. Supabase Auth and errand intake are connected; errand and marketplace server calls go through `src/features/errands/api.ts`. The customer marketplace has a migration and order-request flow; vendor publishing, marketplace moderation UI, payment, and fulfilment workflows are not implemented.
 
 ## Where things live
 - `src/app/` router and layouts

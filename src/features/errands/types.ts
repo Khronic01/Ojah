@@ -12,7 +12,6 @@ export interface ErrandDraft {
   landmark: string
   when: When
   scheduledFor: string
-  whatsapp: string
 }
 
 export const emptyDraft: ErrandDraft = {
@@ -25,7 +24,6 @@ export const emptyDraft: ErrandDraft = {
   landmark: '',
   when: 'asap',
   scheduledFor: '',
-  whatsapp: '',
 }
 
 export const categoryLabels: Record<Category, string> = {
