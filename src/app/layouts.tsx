@@ -114,7 +114,7 @@ export function RequestLayout() {
         <button
           type="button"
           aria-label="Back"
-          onClick={() => (index === 0 ? navigate('/') : navigate(-1))}
+          onClick={() => (index === 0 ? navigate('/app') : navigate(-1))}
           className="flex size-11 items-center justify-center rounded-full border-[1.5px] border-line bg-white"
         >
           <Icon name="back" size={20} />

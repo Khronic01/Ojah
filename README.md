@@ -1,7 +1,7 @@
 # OJAH Web (MVP 1)
 
 Mobile-first customer web app for OJAH. Built with Vite, React, TypeScript and Tailwind CSS v4.
-The app includes the home screen, errand request flow, account UI, and a Supabase-backed customer marketplace.
+The public landing page explains the OJAH product. The customer web app is available at `/app` and includes the errand request flow, account UI, and a Supabase-backed customer marketplace.
 
 ## Start here
 

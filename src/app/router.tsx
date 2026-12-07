@@ -9,6 +9,7 @@ import { Account } from '../pages/Account'
 import { Errands } from '../pages/Errands'
 import { Home } from '../pages/Home'
 import { Marketplace } from '../pages/Marketplace'
+import { Landing } from '../pages/Landing'
 import { Placeholder } from '../pages/Placeholder'
 import { AppLayout, RequestLayout, RootLayout } from './layouts'
 
@@ -18,10 +19,11 @@ export const router = createBrowserRouter([
     children: [
       { path: 'admin', element: <Admin /> },
       { path: 'account/reset-password', element: <PasswordReset /> },
+      { index: true, element: <Landing /> },
       {
         element: <AppLayout />,
         children: [
-          { index: true, element: <Home /> },
+          { path: 'app', element: <Home /> },
           { path: 'errands', element: <Errands /> },
           { path: 'market', element: <Marketplace /> },
           {

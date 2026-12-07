@@ -15,8 +15,8 @@ export function Placeholder({ title, description }: { title: string; description
       <Link to="/request/details" className="mt-2 flex min-h-12 items-center justify-center rounded-2xl bg-accent px-6 text-sm font-extrabold text-ink">
         Start an errand
       </Link>
-      <Link to="/" className="flex min-h-11 items-center text-sm font-bold text-brand-900">
-        Back to home
+      <Link to="/app" className="flex min-h-11 items-center text-sm font-bold text-brand-900">
+        Back to the app
       </Link>
     </main>
   )

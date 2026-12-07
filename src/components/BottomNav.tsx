@@ -4,7 +4,7 @@ import { Icon } from './Icon'
 import type { IconName } from './Icon'
 
 const items: { to: string; label: string; icon: IconName }[] = [
-  { to: '/', label: 'Home', icon: 'home' },
+  { to: '/app', label: 'Home', icon: 'home' },
   { to: '/errands', label: 'Errands', icon: 'list' },
   { to: '/market', label: 'Market', icon: 'store' },
   { to: '/activity', label: 'Activity', icon: 'activity' },
@@ -34,7 +34,7 @@ export function BottomNav() {
       </nav>
       <header className="sticky top-0 z-20 hidden border-b border-line bg-ground/95 backdrop-blur lg:block">
         <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between gap-8 px-8">
-          <Link to="/" aria-label="OJAH home" className="shrink-0">
+          <Link to="/" aria-label="OJAH landing page" className="shrink-0">
             <img src={logo} alt="OJAH, Every Market, One Place" className="h-12 w-auto" />
           </Link>
           <nav aria-label="Main" className="flex items-center gap-2">
