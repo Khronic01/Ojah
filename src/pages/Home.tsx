@@ -179,7 +179,7 @@ export function Home() {
             <div>
               <p className="mb-2 text-sm font-bold text-accent md:text-base">Welcome to OJAH</p>
               <h1 id="hero" className="max-w-[13ch] text-[34px] leading-[1.08] font-extrabold tracking-tight md:text-5xl lg:text-[56px]">
-                Make room for what matters.
+                Errands and local markets, all in one place.
               </h1>
               <p className="mt-4 max-w-[52ch] text-sm leading-relaxed text-white/80 md:text-base">
                 OJAH is being built for Lagos Mainland, bringing everyday errand requests and local-market discovery together in one place.
